@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Личная энциклопедия Batykov Alikhan — биография, история, образование и проекты.">
+<title>Batykov Alikhan — Batyq</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#home"><span class="brand-mark">B</span> BATYQ</a>
+ <nav><a href="#biography">Биография</a><a href="#timeline">История</a><a href="#education">Образование</a><a href="#projects">Проекты</a><a href="#gallery">Галерея</a></nav>
+ <button id="editToggle" class="btn light">✎ Редактировать сайт</button>
+</header>
+<div id="editorBar" class="editor-bar" hidden>
+ <span><b>Режим редактирования</b> · Нажимай на текст, чтобы изменить его</span>
+ <div class="editor-actions"><button id="addSection" class="btn light">＋ Раздел</button><button id="saveBtn" class="btn">Сохранить</button><button id="exportBtn" class="btn">Скачать сайт</button></div>
+</div>
+<main id="home">
+<section class="hero wrap editable-section">
+ <div><p class="eyebrow">ЛИЧНАЯ ЭНЦИКЛОПЕДИЯ · BATYQ</p><h1>Batykov<br><span>Alikhan</span></h1><p class="lead">Личная история, образование, интересы и проекты — собранные в одном месте.</p><div class="hero-actions"><a class="btn" href="#biography">Открыть биографию ↗</a><a class="plain" href="#timeline">Моя история ↓</a></div></div>
+ <div class="portrait-wrap"><div class="portrait-frame"><img id="portrait" src="portrait-placeholder.svg" alt="Фотография владельца"><label class="photo-upload" for="portraitInput">＋ Загрузить фото</label><input id="portraitInput" type="file" accept="image/*" hidden></div><p class="caption">Личная страница · Казахстан</p></div>
+</section>
+<section class="facts"><div class="wrap fact-grid"><div><small>ИМЯ</small><b>Batykov Alikhan</b></div><div><small>СТРАНА</small><b>Казахстан</b></div><div><small>ФОРМАТ</small><b>Личная энциклопедия</b></div><div><small>ПРОЕКТ</small><b>Batyq</b></div></div></section>
+<section id="biography" class="section wrap editable-section"><p class="eyebrow">01 / БИОГРАФИЯ</p><h2>Обо мне</h2><div class="two-col"><div><p class="quote">«Каждая история складывается из решений, опыта и новых начинаний».</p><p class="muted">Это личная страница Batykov Alikhan. Здесь собраны важные факты о жизни, увлечениях, учёбе и собственных проектах.</p></div><div class="info-card"><p><small>Полное имя</small><b>Batykov Alikhan</b></p><p><small>Страна</small><b>Казахстан</b></p><p><small>Город</small><b>Добавить город</b></p><p><small>О себе</small><b>Добавить краткое описание</b></p></div></div></section>
+<section id="timeline" class="section dark editable-section"><div class="wrap"><p class="eyebrow">02 / ХРОНОЛОГИЯ</p><h2>Моя история</h2><p class="muted">Важные этапы и события — в хронологическом порядке.</p><div id="timelineList" class="timeline"><article><small>Начало</small><div><h3>История начинается</h3><p>Добавь место рождения, детские воспоминания или первые важные события.</p></div></article><article><small>Учёба</small><div><h3>Образование и развитие</h3><p>Расскажи о школе, университете и выбранной специальности.</p></div></article><article><small>Сегодня</small><div><h3>Новые цели и проекты</h3><p>Запиши, над чем работаешь сейчас и каких результатов хочешь достичь.</p></div></article></div><button id="addEvent" class="btn outline">＋ Добавить событие</button></div></section>
+<section id="education" class="section wrap editable-section"><p class="eyebrow">03 / ОБРАЗОВАНИЕ</p><h2>Образование</h2><div class="feature"><span>✳</span><div><h3>Казахстанский университет технологии и бизнеса</h3><p class="muted">Направление: технологические машины и оборудование. Информацию можно изменить в режиме редактирования.</p></div></div></section>
+<section id="projects" class="section wrap editable-section"><p class="eyebrow">04 / ДЕЯТЕЛЬНОСТЬ</p><h2>Проекты и интересы</h2><div class="cards"><article><h3>Batyq</h3><p>Личный цифровой проект и пространство для истории, идей и разработок.</p></article><article><h3>Технологии</h3><p>Интерес к приложениям, программам, компьютерам и цифровым инструментам.</p></article><article><h3>Новые навыки</h3><p>Место для языков, обучения, личных целей и новых увлечений.</p></article></div></section>
+<section id="gallery" class="section gallery editable-section"><div class="wrap"><p class="eyebrow">05 / ФОТОГРАФИИ</p><h2>Галерея</h2><p class="muted">Добавляй фотографии, которые хочешь сохранить в своей истории.</p><label class="upload-box" for="galleryInput">＋ <b>Добавить фотографии</b><small>Выбери изображения на устройстве</small></label><input id="galleryInput" type="file" accept="image/*" multiple hidden><div id="galleryGrid" class="gallery-grid"></div></div></section>
+</main>
+<footer><div class="wrap foot"><b>BATYQ</b><span>Личная энциклопедия Batykov Alikhan</span><span>© <span id="year"></span></span></div><p class="disclaimer">Персональная страница. Информация публикуется владельцем сайта.</p></footer>
+<dialog id="eventDialog"><form id="eventForm"><h3>Добавить событие</h3><label>Дата / период<input name="date" placeholder="Например, 2026" required></label><label>Заголовок<input name="title" placeholder="Название события" required></label><label>Описание<textarea name="description" rows="3"></textarea></label><menu><button type="button" id="cancelEvent" class="btn light">Отмена</button><button class="btn">Добавить</button></menu></form></dialog>
+<div id="toast" class="toast"></div><script src="script.js"></script>
+</body></html>

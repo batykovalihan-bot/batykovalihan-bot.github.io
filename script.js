@@ -1,0 +1,21 @@
+const $=s=>document.querySelector(s), toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)};
+let editing=false; fetch("style.css").then(r=>r.text()).then(t=>window.__batyqCss=t).catch(()=>{});
+const storeKey="batyq_full_editor_v1";
+function saveLocal(){localStorage.setItem(storeKey,document.querySelector("main").innerHTML);toast("Изменения сохранены в этом браузере.");}
+function restore(){const saved=localStorage.getItem(storeKey);if(saved){document.querySelector("main").innerHTML=saved;wireImages();}}
+function wireImages(){
+ const pi=$("#portraitInput");if(pi)pi.onchange=e=>readImage(e.target.files[0],src=>{$("#portrait").src=src;toast("Фото профиля обновлено. Нажми «Сохранить».");});
+ const gi=$("#galleryInput");if(gi)gi.onchange=e=>[...e.target.files].forEach(f=>readImage(f,src=>{const im=document.createElement("img");im.src=src;im.alt="Фото из галереи";$("#galleryGrid").append(im);toast("Фото добавлено. Нажми «Сохранить».");}));
+}
+function readImage(file,cb){if(!file||!file.type.startsWith("image/"))return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file);}
+function setEdit(on){editing=on;document.body.classList.toggle("editing",on);$("#editorBar").hidden=!on;$("#editToggle").textContent=on?"Закрыть редактор":"✎ Редактировать сайт";document.querySelectorAll("main h1,main h2,main h3,main p,main b,main small,main .quote,main .lead").forEach(el=>{if(!el.closest("label")&&!el.closest("button"))el.contentEditable=on?"true":"false";});document.querySelectorAll(".editable-section").forEach(s=>{if(on&&!s.querySelector(".delete-section")){const b=document.createElement("button");b.className="delete-section";b.textContent="Удалить раздел";b.onclick=()=>{if(confirm("Удалить этот раздел?"))s.remove();};s.append(b);}});toast(on?"Нажимай на любой текст, чтобы изменить его.":"Режим редактирования закрыт.");}
+$("#editToggle").onclick=()=>setEdit(!editing);
+$("#saveBtn").onclick=saveLocal;
+$("#addSection").onclick=()=>{const s=document.createElement("section");s.className="section wrap editable-section";s.innerHTML='<p class="eyebrow">НОВЫЙ РАЗДЕЛ</p><h2>Название раздела</h2><p>Нажми на этот текст, чтобы написать свою информацию.</p>';document.querySelector("main").append(s);setEdit(true);toast("Новый раздел добавлен.");};
+$("#addEvent").onclick=()=>$("#eventDialog").showModal();
+$("#cancelEvent").onclick=()=>$("#eventDialog").close();
+$("#eventForm").onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),a=document.createElement("article"),sm=document.createElement("small"),box=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p");sm.textContent=d.get("date");h.textContent=d.get("title");p.textContent=d.get("description");box.append(h,p);a.append(sm,box);$("#timelineList").append(a);$("#eventDialog").close();e.target.reset();toast("Событие добавлено. Нажми «Сохранить».");};
+function exportSite(){const clone=document.documentElement.cloneNode(true);clone.querySelector("#editorBar")?.remove();clone.querySelector("#editToggle")?.remove();clone.querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));clone.querySelectorAll(".delete-section").forEach(e=>e.remove());clone.querySelectorAll(".editable-section").forEach(e=>e.classList.remove("editable-section"));clone.querySelector("body")?.classList.remove("editing");const css=document.querySelector('link[rel="stylesheet"]');const cssText=css?`<style>${window.__batyqCss||""}</style>`:"";clone.querySelector('link[rel="stylesheet"]')?.remove();clone.querySelector("head").insertAdjacentHTML("beforeend",cssText);clone.querySelector('script[src="script.js"]')?.remove();const script=document.createElement("script");script.textContent='document.getElementById("year").textContent=new Date().getFullYear();';clone.querySelector("body").append(script);const blob=new Blob(["<!doctype html>\\n"+clone.outerHTML],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="index.html";a.click();URL.revokeObjectURL(url);toast("Скачан обновлённый index.html. Замени им файл на хостинге.");}
+$("#exportBtn").onclick=exportSite;
+$("#year").textContent=new Date().getFullYear();
+restore();wireImages();
